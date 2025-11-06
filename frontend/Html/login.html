@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Control de Acceso QR</title>
+  <link rel="stylesheet" href="../css/login.css" />
+  <script src="https://kit.fontawesome.com/a2e0e6d9c8.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <main class="login-container">
+    <div class="login-card">
+      <h1><i class="fa-solid fa-shield-halved"></i> Control de Acceso QR</h1>
+      <p class="sub">Inicia sesión con tu usuario y contraseña</p>
+
+      <form id="loginForm">
+        <div class="input-group">
+          <label for="usuario"><i class="fa-solid fa-user"></i> Usuario</label>
+          <input type="text" id="usuario" placeholder="Ej: administrador o guarda" required />
+        </div>
+
+        <div class="input-group">
+          <label for="clave"><i class="fa-solid fa-lock"></i> Contraseña</label>
+          <input type="password" id="clave" placeholder="********" required />
+        </div>
+
+        <button type="submit" class="btn-login"><i class="fa-solid fa-right-to-bracket"></i> Ingresar</button>
+
+        <div class="credenciales">
+          <p><strong>Credenciales de prueba:</strong></p>
+          <p>👨‍💼 <b>Administrador:</b> administrador / 123456</p>
+          <p>👮‍♂️ <b>Guarda:</b> guarda / 123456</p>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="../js/login.js"></script>
+</body>
+</html>

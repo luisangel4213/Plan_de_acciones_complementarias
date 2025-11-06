@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lector QR - Guarda</title>
+  <link rel="stylesheet" href="../css/guarda.css">
+  <script src="https://unpkg.com/jsqr/dist/jsQR.js"></script>
+  <script src="https://kit.fontawesome.com/a2e0e6d9c8.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <h1><i class="fa-solid fa-shield-halved"></i> Lector de Códigos QR</h1>
+      <nav>
+        <a href="vista_registro.html" class="btn-link"><i class="fa-solid fa-user-plus"></i> Registro de Visitantes</a>
+        <a href="login.html" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="scanner-card">
+      <h2>📷 Escanear Código QR</h2>
+      <p class="sub">Enfoca la cámara en el código QR del aprendiz o visitante para verificar su acceso.</p>
+
+      <div class="video-wrapper">
+        <video id="video" autoplay playsinline></video>
+        <canvas id="canvas" style="display:none;"></canvas>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn" class="btn-azul"><i class="fa-solid fa-play"></i> Iniciar Cámara</button>
+        <button id="stopBtn" class="btn-gris" disabled><i class="fa-solid fa-stop"></i> Detener</button>
+      </div>
+
+      <div class="manual-entry">
+        <input type="text" id="codigoManual" placeholder="Ingresar código manualmente">
+        <button id="btnVerificarManual" class="btn-verde"><i class="fa-solid fa-check"></i> Verificar</button>
+      </div>
+
+      <p class="estado"><strong>Estado:</strong> <span id="scannerStatus">Detenido</span></p>
+    </section>
+
+    <section class="result-section">
+      <h2>📋 Resultados del Escaneo</h2>
+      <table id="verifiedTable">
+        <thead>
+          <tr>
+            <th>Fecha y Hora</th>
+            <th>Código QR</th>
+            <th>Resultado</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="../js/scanner.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Visitantes - Guarda</title>
+  <link rel="stylesheet" href="../css/registro.css">
+  <script src="https://kit.fontawesome.com/a2e0e6d9c8.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <h1><i class="fa-solid fa-user-plus"></i> Registro de Visitantes</h1>
+      <nav>
+        <a href="vista_guarda.html" class="btn-link"><i class="fa-solid fa-qrcode"></i> Lector QR</a>
+        <a href="login.html" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="registro-card">
+      <h2>📝 Nuevo Registro</h2>
+      <p class="sub">Registra los datos del visitante que ingresa al SENA.</p>
+
+      <form id="formRegistro" class="grid-form">
+        <label for="tipoId"><i class="fa-solid fa-id-card"></i> Tipo de Identidad
+          <select id="tipoId" required>
+            <option value="">Seleccione...</option>
+            <option value="Cédula de Ciudadanía">Cédula de Ciudadanía</option>
+            <option value="Tarjeta de Identidad">Tarjeta de Identidad</option>
+            <option value="Cédula de Extranjería">Cédula de Extranjería</option>
+            <option value="Pasaporte">Pasaporte</option>
+          </select>
+        </label>
+
+        <label for="numeroId"><i class="fa-solid fa-hashtag"></i> Número de Documento
+          <input type="text" id="numeroId" placeholder="Ej: 1234567890" required>
+        </label>
+
+        <label for="nombre"><i class="fa-solid fa-user"></i> Nombres
+          <input type="text" id="nombre" placeholder="Ej: Juan" required>
+        </label>
+
+        <label for="apellido"><i class="fa-solid fa-user"></i> Apellidos
+          <input type="text" id="apellido" placeholder="Ej: Pérez Gómez" required>
+        </label>
+
+        <label for="destino"><i class="fa-solid fa-building"></i> Hacia dónde se dirige
+          <input type="text" id="destino" placeholder="Ej: Coordinación académica" required>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-verde"><i class="fa-solid fa-floppy-disk"></i> Registrar</button>
+          <button type="reset" class="btn btn-gris"><i class="fa-solid fa-broom"></i> Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="tabla-registros">
+      <h2>📋 Visitantes Registrados</h2>
+      <table id="tablaVisitantes">
+        <thead>
+          <tr>
+            <th>Fecha y Hora</th>
+            <th>Tipo de ID</th>
+            <th>Número</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Destino</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="../js/registro.js"></script>
+</body>
+</html>

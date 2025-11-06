@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Administrador - Control de Acceso QR</title>
+  <link rel="stylesheet" href="../css/admin.css">
+  <script src="https://kit.fontawesome.com/a2e0e6d9c8.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <h1><i class="fa-solid fa-shield-halved"></i> Control de Acceso QR -- Administrador</h1>
+      <a href="login.html" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión</a>
+    </div>
+
+    <nav class="tabs">
+      <button class="tab active" data-target="usuarios"><i class="fa-solid fa-users"></i> Usuarios</button>
+      <button class="tab" data-target="registros"><i class="fa-solid fa-clipboard-list"></i> Registros</button>
+      <button class="tab" data-target="roles"><i class="fa-solid fa-user-gear"></i> Roles</button>
+      <button class="tab" data-target="reportes"><i class="fa-solid fa-file-export"></i> Reportes</button>
+      <button class="tab" data-target="estadisticas"><i class="fa-solid fa-chart-line"></i> Estadísticas</button>
+      <button class="tab" data-target="configuracion"><i class="fa-solid fa-gear"></i> Configuración</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="usuarios" class="active panel">
+      <h2>👥 Gestión de Usuarios</h2>
+      <p class="sub">Crea, edita o elimina usuarios del sistema.</p>
+
+      <form id="formUsuario">
+        <div class="form-grid">
+          <label>Nombre Completo
+            <input type="text" id="nombreUsuario" placeholder="Ej: Juan Pérez" required>
+          </label>
+          <label>Correo Electrónico
+            <input type="email" id="correoUsuario" placeholder="Ej: usuario@sena.edu.co" required>
+          </label>
+          <label>Rol
+            <select id="rolUsuario" required>
+              <option value="">Seleccione...</option>
+              <option value="Administrador">Administrador</option>
+              <option value="Guarda">Guarda</option>
+            </select>
+          </label>
+          <label>Contraseña
+            <input type="password" id="claveUsuario" placeholder="********" required>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-azul"><i class="fa-solid fa-user-plus"></i> Agregar Usuario</button>
+      </form>
+
+      <table id="tablaUsuarios">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Rol</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="registros" class="panel">
+      <h2>📋 Registros de Acceso</h2>
+      <div class="filters">
+        <label>Desde <input type="date" id="fechaInicio"></label>
+        <label>Hasta <input type="date" id="fechaFin"></label>
+        <button class="btn btn-azul" id="btnFiltrar"><i class="fa-solid fa-filter"></i> Filtrar</button>
+      </div>
+      <table id="tablaRegistros">
+        <thead>
+          <tr>
+            <th>Fecha y Hora</th>
+            <th>Nombre</th>
+            <th>Rol</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>2025-11-06 09:12</td><td>Juan Pérez</td><td>Guarda</td><td>Ingreso</td></tr>
+          <tr><td>2025-11-06 09:18</td><td>María Gómez</td><td>Aprendiz</td><td>Salida</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="roles" class="panel">
+      <h2>🧑‍💼 Roles y Permisos</h2>
+      <p class="sub">Agrega roles y define sus permisos.</p>
+      <form id="formRol">
+        <div class="form-grid">
+          <label>Nombre del Rol
+            <input type="text" id="nombreRol" placeholder="Ej: Supervisor" required>
+          </label>
+          <label>Permisos
+            <input type="text" id="permisosRol" placeholder="Ej: Crear, Editar, Eliminar" required>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-azul"><i class="fa-solid fa-plus"></i> Agregar Rol</button>
+      </form>
+
+      <table id="tablaRoles">
+        <thead>
+          <tr><th>ID</th><th>Rol</th><th>Permisos</th><th>Acciones</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="reportes" class="panel">
+      <h2>🧾 Reportes</h2>
+      <p class="sub">Descarga reportes de registros o usuarios.</p>
+      <div class="report-buttons">
+        <button class="btn btn-azul" id="btnExportExcel"><i class="fa-solid fa-file-excel"></i> Exportar a Excel</button>
+        <button class="btn btn-verde" id="btnExportPDF"><i class="fa-solid fa-file-pdf"></i> Exportar a PDF</button>
+      </div>
+    </section>
+
+    <section id="estadisticas" class="panel">
+      <h2>📊 Estadísticas</h2>
+      <p class="sub">Gráficos de actividad reciente.</p>
+      <div class="chart-placeholder">📈 Próximamente se mostrarán estadísticas interactivas.</div>
+    </section>
+
+    <section id="configuracion" class="panel">
+      <h2>⚙️ Configuración</h2>
+      <p class="sub">Opciones de personalización y seguridad.</p>
+      <label>Nueva Contraseña:
+        <input type="password" id="nuevaClave" placeholder="Ingrese nueva contraseña">
+      </label>
+      <button class="btn btn-verde"><i class="fa-solid fa-key"></i> Cambiar Contraseña</button>
+    </section>
+  </main>
+
+  <script src="../js/admin.js"></script>
+</body>
+</html>
